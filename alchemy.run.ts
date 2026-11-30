@@ -1,5 +1,5 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
-import * as Convex from "@samebase/alchemy-convex";
+import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as Effect from "effect/Effect";
 
@@ -7,7 +7,7 @@ export default Alchemy.Stack(
   "nicu-chiciuc/impossible-object",
   {
     providers: Cloudflare.providers(),
-    state: Convex.withRunRecord(Convex.state()),
+    state: withRunRecord(Cloudflare.state()),
   },
   Effect.gen(function* () {
     const { stage } = yield* Alchemy.Stack;
